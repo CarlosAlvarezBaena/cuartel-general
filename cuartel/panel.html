@@ -723,7 +723,7 @@ function grafo(p) {
 function tablaTiempos(es) {
   if (!es.length) return '<div class="vacio">Sin tiempo apuntado.</div>';
   return `<table><tr><th style="width:120px">Cuándo</th><th style="width:80px">Quién</th><th>En qué</th><th style="width:90px">Tiempo</th><th style="width:110px"></th></tr>
-    ${es.sort((a, b) => b.inicio.localeCompare(a.inicio)).slice(0, 200).map(e => `<tr><td>${FMT(e.inicio)} ${e.inicio.slice(11)}${e.manual ? " ✍" : ""}</td><td>${esc(e.por)}</td>
+    ${es.sort((a, b) => b.inicio.localeCompare(a.inicio)).slice(0, 200).map(e => `<tr><td>${FMT(e.inicio)} ${e.inicio.slice(11)}${e.manual ? " ✍" : ""}</td><td>${esc(NQ(e.por))}</td>
       <td>${esc(P[e.proyecto]?.nombre || "—")}${e.titulo ? ` · ${esc(e.titulo.slice(0, 80))}` : ""}${e.nota ? `<div class="vacio" style="padding:0">${esc(e.nota)}</div>` : ""}</td>
       <td>${e.fin ? HM(minDe(e)) : "<b>en marcha</b>"}</td><td><button class="btn peq" data-acc="t-editar" data-id="${e.id}">Editar</button> <button class="btn peq" data-acc="t-borrar" data-id="${e.id}">✕</button></td></tr>`).join("")}</table>`;
 }
@@ -792,7 +792,7 @@ function vistaEtiquetas() {
 function vistaCambios() {
   const hs = [...D.historial_cambios].reverse();
   return barra("Últimos cambios") + `<div class="cont"><table><tr><th style="width:120px">Cuándo</th><th style="width:90px">Quién</th><th>Qué</th></tr>
-    ${hs.map(x => `<tr><td>${esc(x.cuando.replace("T", " "))}</td><td>${esc(x.por)}</td><td>${x.proyecto && P[x.proyecto] ? `<a href="#/p/${x.proyecto}">${esc(P[x.proyecto].nombre)}</a>: ` : ""}${esc(x.texto)}</td></tr>`).join("")}</table>${pie()}</div>`;
+    ${hs.map(x => `<tr><td>${esc(x.cuando.replace("T", " "))}</td><td>${esc(NQ(x.por))}</td><td>${x.proyecto && P[x.proyecto] ? `<a href="#/p/${x.proyecto}">${esc(P[x.proyecto].nombre)}</a>: ` : ""}${esc(x.texto)}</td></tr>`).join("")}</table>${pie()}</div>`;
 }
 
 function vistaBuscar(q) {
@@ -999,14 +999,14 @@ function dlgTarjeta(t) {
     ${on("encargos") && !["propuesta", "hecha", "revision"].includes(t.estado) ? `<div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap">${t.encargo ? `<span class="aviso" style="margin:0">🌙 Encargada a ${esc(IAN)} ${t.yolo ? "en cadena" : ""} el ${FMT(t.encargo.cuando)}</span>` :
       `<button class="btn" id="b-enc">🌙 Encargar a ${esc(IAN)}</button>${(t.depende || []).length ? `<button class="btn" id="b-enc2" title="Hace también lo que esta necesita; solo revisas la última">🌙 Encargar con todo lo que necesita</button>` : ""}`}</div>` : ""}
     <label>Descripción</label><textarea id="f-notas">${esc(t.notas || "")}</textarea>
-    <label style="margin-top:10px">Comentarios</label>${(t.comentarios || []).map(c => `<div class="coment ${c.tipo || ""}"><div class="q">${esc(c.por)} · ${esc(c.cuando.replace("T", " "))}${c.tipo === "cambios" ? " · pide cambios" : c.tipo === "resumen" ? " · lo que ha hecho" : c.tipo === "pregunta" ? " · pregunta" : ""}</div>${esc(c.texto)}</div>`).join("") || '<div class="vacio">Ninguno.</div>'}
+    <label style="margin-top:10px">Comentarios</label>${(t.comentarios || []).map(c => `<div class="coment ${c.tipo || ""}"><div class="q">${esc(NQ(c.por))} · ${esc(c.cuando.replace("T", " "))}${c.tipo === "cambios" ? " · pide cambios" : c.tipo === "resumen" ? " · lo que ha hecho" : c.tipo === "pregunta" ? " · pregunta" : ""}</div>${esc(c.texto)}</div>`).join("") || '<div class="vacio">Ninguno.</div>'}
     <div style="display:flex;gap:6px"><textarea id="f-com" placeholder="Escribe un comentario${t.pregunta ? " (respuesta a " + esc(IAN) + ")" : ""}" style="min-height:44px"></textarea><button class="btn peq" id="b-com">Comentar</button></div>
     <label style="margin-top:10px">Subtareas</label><ul class="sub-l">${(t.sub || []).map((s, i) => `<li class="${s.hecha ? "hecha" : ""}"><input type="checkbox" data-i="${i}"${s.hecha ? " checked" : ""}><span>${esc(s.t)}</span></li>`).join("")}</ul>
     <div style="display:flex;gap:6px"><input id="f-sub" placeholder="Nueva subtarea"><button class="btn peq" id="b-sub">Añadir</button></div>
     ${on("dependencias") ? "" : "<!--"}<label style="margin-top:10px">Depende de (no se empieza hasta que estén hechas)</label>
     <select id="f-dep" multiple size="${Math.min(5, Math.max(2, otras.length))}">${otras.map(x => `<option value="${x.id}"${(t.depende || []).includes(x.id) ? " selected" : ""}>${esc(x.titulo.slice(0, 80))}</option>`).join("")}</select>${on("dependencias") ? "" : "-->"}
     <div class="fila2"><div><label>Mover a otro proyecto</label><select id="f-proy">${D.proyectos.map(x => `<option value="${x.id}"${x.id === t.proyecto ? " selected" : ""}>${esc(x.nombre)}</option>`).join("")}</select></div><div></div></div>
-    <div class="hist">${(t.hist || []).slice(-6).map(x => `${esc(x.cuando.replace("T", " "))} · ${esc(x.por)} · ${esc(x.texto)}`).join("<br>")}</div>
+    <div class="hist">${(t.hist || []).slice(-6).map(x => `${esc(x.cuando.replace("T", " "))} · ${esc(NQ(x.por))} · ${esc(x.texto)}`).join("<br>")}</div>
     <div class="pie"><button class="btn" onclick="cerrar()">Cerrar</button><button class="btn prim" id="b-guardar">Guardar</button></div>`, () => {
     document.querySelectorAll("[data-e]").forEach(b => b.onclick = () => moverA(t.id, b.dataset.e));
     const bc = $("#b-cambios"); if (bc) bc.onclick = () => { const v = prompt("¿Qué cambios quieres? " + IAN + " los verá"); if (v) api("pedir_cambios", {id: t.id, texto: v}); };
