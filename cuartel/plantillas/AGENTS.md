@@ -34,7 +34,7 @@ cuartel borrar-demo               # quita los datos de ejemplo
 cuartel servir                    # abre el panel en el navegador
 ```
 
-Si `cuartel` no se encuentra, prueba con `uvx --from cuartel-general cuartel …` o `python -m cuartel …`.
+Si `cuartel` no se encuentra, prueba con `uvx --from git+https://github.com/CarlosAlvarezBaena/cuartel-general cuartel …` o `python -m cuartel …`.
 
 ## Cuando te digan «haz los encargos»
 

@@ -7,8 +7,13 @@ ordenador que puedes abrir, copiar y llevarte. Si mañana cambias de IA, o si ma
 funcionando igual.
 
 > Lo hice para Nazaret y para mí, después de 7 años con Asana en los que el 91 % de las tareas acabó sin responsable.
-> Lo cuento todo en [carlosalvarez.es/cuartel-general](https://carlosalvarez.es/cuartel-general), donde también está
-> la guía paso a paso con capturas y el vídeo (gratis, a cambio de tu correo).
+> Lo cuento en [carlosalvarez.es/cuartel-general](https://carlosalvarez.es/cuartel-general).
+
+**[Guía paso a paso](GUIA.md)** (también si nunca has abierto una terminal) · **[Tres ejemplos](EJEMPLOS.md)** · [Novedades](CHANGELOG.md)
+
+![Mi semana: lo de todos tus proyectos, de un vistazo](docs/img/mi-semana.webp)
+
+*Todas las capturas son del «Estudio Demo» de ejemplo que trae el programa.*
 
 ## Qué hace
 
@@ -58,7 +63,8 @@ uv tool install git+https://github.com/CarlosAlvarezBaena/cuartel-general
 **3. Crea tu Cuartel y ábrelo:**
 
 ```bash
-mkdir mi-cuartel && cd mi-cuartel
+mkdir mi-cuartel
+cd mi-cuartel
 cuartel init      # te pregunta el nombre de tu negocio, quiénes sois y cómo se llama tu IA
 cuartel servir    # se abre en tu navegador: http://localhost:8771
 ```
@@ -92,7 +98,7 @@ cuartel servir --tailscale
 
 Y para instalarlo como app (icono y pantalla completa), activa HTTPS en Tailscale y usa
 `tailscale serve --bg --https=443 http://127.0.0.1:8771`. En el iPhone basta con «Compartir → Añadir a pantalla de inicio».
-La guía con capturas está en la [zona privada](https://carlosalvarez.es/cuartel-general).
+Está explicado en la [guía](GUIA.md#en-el-móvil).
 
 ## Tus datos
 

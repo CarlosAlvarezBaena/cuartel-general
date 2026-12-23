@@ -87,7 +87,7 @@ def cargar(d):
     t("panaderia-la-espiga", "Maquetar el resto de páginas", "pendiente", f(15), otra, horas_est=12, depende=[c["id"], b["id"]])
     t("panaderia-la-espiga", "Proponer textos de la página «Quiénes somos» a partir de la entrevista", "revision", f(-1), ia,
       comentarios=[{"cuando": ahora(), "por": ia, "tipo": "resumen", "texto": "He escrito tres versiones (corta, media y larga) a partir de las notas de la reunión. Están en la descripción de la tarea."}],
-      notas="Versión corta: «Pan de masa madre desde 1987, hecho cada mañana en el barrio.»")
+      notas="Versión corta: «Pan de masa madre desde 1987, hecho cada mañana en el barrio.» · Versión media: «Desde 1987 amasamos cada mañana en el barrio. Masa madre, harina buena y tiempo: no conocemos otra receta.» · Versión larga: «En 1987 encendimos el horno por primera vez y no lo hemos apagado. Seguimos en la misma calle, con la misma masa madre y con vecinos que venían de pequeños y ahora traen a sus hijos. Hacemos pan despacio, como se ha hecho siempre.»")
     t("panaderia-la-espiga", "Añadir un mapa con la tienda en la página de contacto", "propuesta", None, ia)
     t("clinica-sonrisas", "Actualizar plugins y comprobar la web", "pendiente", f(1), yo, repetir="mes", horas_est=1)
     t("clinica-sonrisas", "Informe del mes al cliente", "pendiente", f(3), ia, repetir="mes")

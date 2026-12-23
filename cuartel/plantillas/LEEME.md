@@ -7,4 +7,4 @@ Esta carpeta es tuya: aquí están todos tus datos, en ficheros que puedes abrir
 - **Copias de seguridad:** se hace una al día en `privado/copias/` (se guardan las 30 últimas). Si quieres más tranquilidad, copia esta carpeta entera de vez en cuando a un disco o a tu nube.
 - **Quitar los datos de ejemplo:** `cuartel borrar-demo`.
 
-Guía completa, vídeo y trucos: https://carlosalvarez.es/cuartel-general
+Guía completa: https://carlosalvarez.es/cuartel-general/guia/
