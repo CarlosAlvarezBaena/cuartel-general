@@ -130,6 +130,7 @@ para enseñarte a usarlo), lo hago por horas: [carlosalvarez.es/cuartel-general]
 
 - La forma de trabajar con la IA (propuestas, revisión, preguntas, dependencias y encargos en cadena) viene de
   [Kanvas](https://github.com/XMihura/Kanvas), de XMihura (MIT).
+- La letra de los títulos es [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand), de Patrick Wagesreiter (licencia OFL).
 - Nació dentro de mi asistente, montado sobre [Claudia OS](https://github.com/sergi-rz/claudia-os) de Sergi Ruiz (MIT).
 
 ## Licencia

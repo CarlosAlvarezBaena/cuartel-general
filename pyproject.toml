@@ -24,4 +24,4 @@ cuartel = "cuartel.cli:main"
 include = ["cuartel*"]
 
 [tool.setuptools.package-data]
-cuartel = ["panel.html", "iconos/*.png", "plantillas/*.md"]
+cuartel = ["panel.html", "iconos/*.png", "plantillas/*.md", "letra/*.txt"]
