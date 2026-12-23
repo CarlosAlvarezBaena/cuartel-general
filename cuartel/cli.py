@@ -168,6 +168,9 @@ def cmd_ver(a):
         print("Descripción:", t["notas"])
     for s_ in t.get("sub") or []:
         print(("  [x] " if s_["hecha"] else "  [ ] ") + s_["t"])
+    if t["estado"] == "esperando" and t.get("espera"):
+        e = t["espera"]
+        print(f"Esperando a: {e.get('de') or '?'} · {e.get('motivo') or 'sin motivo'}" + (f" · desde {e['desde']}" if e.get("desde") else ""))
     if t.get("depende"):
         print("Depende de:", ", ".join(t["depende"]))
     for c in t.get("comentarios") or []:
