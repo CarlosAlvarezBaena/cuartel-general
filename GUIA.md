@@ -30,6 +30,8 @@ Todo lo que necesitas para tenerlo funcionando, aunque nunca hayas abierto una t
    uv tool install git+https://github.com/CarlosAlvarezBaena/cuartel-general
    ```
 
+   Si te dice que no encuentra `git`, instálalo con `winget install Git.Git`, cierra PowerShell, ábrelo y repite este paso.
+
 5. Crea tu carpeta y tu Cuartel. Te preguntará el nombre de tu negocio, quiénes lo vais a usar y cómo quieres llamar a tu IA:
 
    ```

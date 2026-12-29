@@ -60,6 +60,8 @@ uv tool install git+https://github.com/CarlosAlvarezBaena/cuartel-general
 # o, con pip:  pip install git+https://github.com/CarlosAlvarezBaena/cuartel-general
 ```
 
+Si te dice que no encuentra `git`: en Windows, `winget install Git.Git`; después cierra la terminal, ábrela y repite este paso.
+
 **3. Crea tu Cuartel y ábrelo:**
 
 ```bash
