@@ -390,6 +390,7 @@ function enganchaTarjetas(raiz = document) {
 /* ---------- vistas ---------- */
 function ruta() { const [, v = "semana", id = "", sub = ""] = location.hash.split("/"); return {v, id, sub}; }
 function pintar() {
+  TOCADO = false;
   lateral();
   const r = ruta();
   const m = $("#main");
@@ -1134,7 +1135,9 @@ async function api(accion, datos, quieto) {
 }
 
 /* ---------- cambios hechos fuera (tu IA, el móvil u otra persona): la página se pone al día sola ---------- */
-const ocupado = () => { const a = document.activeElement; return $("#dlg").open || document.body.classList.contains("arrastrando-ya") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox"); };
+let TOCADO = false;  // casillas o campos de la página marcados y sin guardar: no se recarga hasta salir de ella
+$("#main").addEventListener("input", e => { if (!e.target.closest("#por, [data-acc]")) TOCADO = true; });
+const ocupado = () => { const a = document.activeElement; return TOCADO || $("#dlg").open || document.body.classList.contains("arrastrando-ya") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox"); };
 let mirando = false;
 async function mirarCambios() {
   if (document.hidden || mirando) return;

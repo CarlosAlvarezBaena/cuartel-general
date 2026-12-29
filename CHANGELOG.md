@@ -1,5 +1,9 @@
 # Novedades
 
+## 1.0.2
+
+- El panel tampoco se recarga si has marcado casillas o rellenado campos en la página y aún no has guardado.
+
 ## 1.0.1
 
 - El panel se pone al día solo cuando tu IA (u otra persona) cambia algo: ya no hay que recargar la página. Si estás escribiendo o tienes una tarea abierta, espera a que termines.
