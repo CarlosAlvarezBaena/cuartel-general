@@ -6,7 +6,7 @@ Gratis y abierto (licencia MIT). Sin cuentas, sin cuotas y sin nube obligatoria.
 ordenador que puedes abrir, copiar y llevarte. Si mañana cambias de IA, o si mañana desaparezco yo, tu Cuartel sigue
 funcionando igual.
 
-> Lo hice para Nazaret y para mí, después de 7 años con Asana en los que el 91 % de las tareas acabó sin responsable.
+> Lo hice para Nazaret y para mí, después de siete años con Asana. Lo que fallaba no era Asana: hacía falta alguien que lo tuviera al día.
 > Lo cuento en [carlosalvarez.es/cuartel-general](https://carlosalvarez.es/cuartel-general).
 
 **[Guía paso a paso](GUIA.md)** (también si nunca has abierto una terminal) · **[Tres ejemplos](EJEMPLOS.md)** · [Novedades](CHANGELOG.md)
@@ -114,7 +114,8 @@ Todo está en la carpeta que creaste con `cuartel init`:
 | `privado/` | Historial importado, deshacer e informes. |
 | `AGENTS.md`, `CLAUDE.md` | Las instrucciones para tu IA. Puedes cambiarlas. |
 
-Nada sale de tu ordenador. El panel no usa cookies, ni analítica, ni nada de fuera.
+El panel no envía nada a ningún sitio, ni usa cookies ni analítica. Si usas una IA, lo que le pases lo lee esa IA.
+Pero los ficheros son tuyos: si mañana te cambias a otra, abre el cuaderno y sigue.
 
 ## ¿Te lo instalo yo?
 
