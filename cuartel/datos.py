@@ -105,9 +105,22 @@ def _escribir_json(path, obj):
     os.replace(path + ".tmp", path)
 
 
+def sello(ws):
+    """Marca de los ficheros de datos (fecha y tamaño): si cambia, la página se ha quedado vieja."""
+    marcas = []
+    for f in (os.path.join(ws, "cuartel.json"), os.path.join(ws, "privado", "asana.json")):
+        try:
+            st = os.stat(f)
+            marcas.append(f"{st.st_mtime_ns:x}.{st.st_size:x}")
+        except OSError:
+            marcas.append("0")
+    return "-".join(marcas)
+
+
 class Datos:
     def __init__(self, ws=None):
         self.ws = os.path.abspath(ws or WS)
+        self.sello = sello(self.ws)  # antes de leer: si cambia mientras tanto, se nota después
         self.path = os.path.join(self.ws, "cuartel.json")
         d = json.load(open(self.path, encoding="utf-8")) if os.path.isfile(self.path) else {}
         self.config = {**CONFIG_INICIAL, **(d.get("config") or {})}
@@ -152,6 +165,7 @@ class Datos:
                                    "etiquetas": self.etiquetas, "plantillas": self.plantillas, "tiempos": self.tiempos,
                                    "ajustes": self.ajustes, "orden": self.orden, "servicios": self.servicios,
                                    "tarjetas": self.tarjetas, "historial": self.historial})
+        self.sello = sello(self.ws)
         self._copia()
 
     def _copia(self):
@@ -173,6 +187,7 @@ class Datos:
 
     def guardar_asana(self, obj):
         _escribir_json(os.path.join(self.ws, "privado", "asana.json"), obj)
+        self.sello = sello(self.ws)
 
     # --- deshacer: copia de cuartel.json antes de cada cambio ---
     def _deshacer_path(self):

@@ -417,6 +417,7 @@ function vistaSemana() {
   const eventos = (on("calendario") ? D.eventos || [] : []).filter(e => e.inicio.slice(0, 10) >= HOYS && e.inicio.slice(0, 10) <= fin);
   const revision = D.tarjetas.filter(t => t.estado === "revision");
   const enCurso = todos.filter(i => i.estado === "en_curso" && !i.fecha);
+  const propT = D.tarjetas.filter(t => t.estado === "propuesta" && P[t.proyecto]).reverse(), MAXP = 12;
   const props = D.proyectos.map(p => [p, D.tarjetas.filter(t => t.proyecto === p.id && t.estado === "propuesta").length]).filter(x => x[1]);
   const fila = (i, cuando, mal) => `<div class="item" data-k="${i.k}" data-id="${esc(i.id)}"><div class="cuando${mal ? " mal" : ""}">${cuando}</div>
     <div class="que">${esc(i.titulo.slice(0, 220))}<div class="donde">${P[i.pid] ? `<span class="punto" style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${colorDe(P[i.pid])};margin-right:4px"></span>` : ""}${esc(P[i.pid]?.nombre || "Sin proyecto")}${i.quien ? " · " + esc(NQ(i.quien)) : ""}</div></div></div>`;
@@ -447,7 +448,8 @@ function vistaSemana() {
   const encs = D.tarjetas.filter(t => t.encargo && !["hecha", "descartada"].includes(t.estado));
   if (encs.length && on("encargos")) h += `<h2>Encargado a ${esc(IAN)} <span class="n">${encs.length} · en encargos.md, hasta que le digas «haz los encargos»</span></h2><div class="card" style="padding:0">${encs.map(t => fila({k: "cg", id: t.id, titulo: "🌙 " + t.titulo, pid: t.proyecto}, NE[t.estado])).join("")}</div>`;
   h += `<h2 id="s-prop">Propuestas por decidir <span class="n">las propone ${esc(IAN)} o vienen de lo que has importado</span></h2>`;
-  h += props.length ? `<div class="card">${props.map(([p, n]) => `<a href="#/p/${p.id}/tablero" style="display:inline-block;margin:0 14px 6px 0">${esc(p.nombre)} · <b>${n}</b></a>`).join("")}</div>` : `<div class="vacio">Ninguna.</div>`;
+  h += propT.length ? `<div class="card" style="padding:0">${propT.slice(0, MAXP).map(t => fila({k: "cg", id: t.id, titulo: t.titulo, pid: t.proyecto, quien: t.quien}, t.fecha ? FMT(t.fecha) : "sin fecha")).join("")}</div>` : "";
+  h += props.length ? `<div class="card">${propT.length > MAXP ? `<div style="margin-bottom:6px">Aquí van las ${MAXP} últimas de ${propT.length}. Todas, por proyecto:</div>` : ""}${props.map(([p, n]) => `<a href="#/p/${p.id}/tablero" style="display:inline-block;margin:0 14px 6px 0">${esc(p.nombre)} · <b>${n}</b></a>`).join("")}</div>` : `<div class="vacio">Ninguna.</div>`;
   h += pie() + `</div>`;
   return h;
 }
@@ -1130,8 +1132,32 @@ async function api(accion, datos, quieto) {
   } catch (e) { aviso("Sin conexión con tu Cuartel: ¿sigue encendido en el ordenador?", true); return false; }
 }
 
+/* ---------- cambios hechos fuera (tu IA, el móvil u otra persona): la página se pone al día sola ---------- */
+const ocupado = () => { const a = document.activeElement; return $("#dlg").open || document.body.classList.contains("arrastrando-ya") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox"); };
+let mirando = false;
+async function mirarCambios() {
+  if (document.hidden || mirando) return;
+  mirando = true;
+  try {
+    const r = await fetch((location.pathname.indexOf("/cuartel") === 0 ? "/cuartel" : "") + "/sello", {cache: "no-store"});
+    const s = r.ok ? (await r.json()).sello : null;
+    // Si ya se recargó por este mismo cambio y sigue sin coincidir, no insistir (evita recargar en bucle).
+    if (s && s !== D.sello && !ocupado() && sessionStorage.getItem("cg_sello") !== s) {
+      sessionStorage.setItem("cg_sello", s);
+      sessionStorage.setItem("cg_sitio", JSON.stringify({hash: location.hash, y: $("#main").scrollTop, w: window.scrollY, x: $("#main .tablero")?.scrollLeft || 0, mes: MES ? iso(MES) : null}));
+      location.reload();
+    }
+  } catch (e) {} finally { mirando = false; }
+}
+setInterval(mirarCambios, 3000);
+document.addEventListener("visibilitychange", mirarCambios);
+
 window.addEventListener("hashchange", () => { MES = null; if ($("#dlg").open) cerrar(); pintar(); });
+let SITIO = null; try { SITIO = JSON.parse(sessionStorage.getItem("cg_sitio")); sessionStorage.removeItem("cg_sitio"); } catch (e) {}
+if (SITIO && SITIO.hash !== location.hash) SITIO = null;
+if (SITIO && SITIO.mes) MES = new Date(SITIO.mes + "T00:00");
 pintar();
+if (SITIO) { $("#main").scrollTop = SITIO.y; window.scrollTo(0, SITIO.w); const tb = $("#main .tablero"); if (tb) tb.scrollLeft = SITIO.x; }
 try { const t = sessionStorage.getItem("cg_toast"); if (t) { aviso(t); sessionStorage.removeItem("cg_toast"); } } catch (e) {}
 </script>
 </body>

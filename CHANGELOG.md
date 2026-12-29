@@ -1,5 +1,11 @@
 # Novedades
 
+## 1.0.1
+
+- El panel se pone al día solo cuando tu IA (u otra persona) cambia algo: ya no hay que recargar la página. Si estás escribiendo o tienes una tarea abierta, espera a que termines.
+- Los títulos salen con su letra manuscrita: el propio panel la estaba bloqueando.
+- "Mi semana" enseña las propuestas de tu IA con su nombre, las últimas primero, y se abren desde ahí.
+
 ## 1.0.0 (primera versión pública)
 
 - Panel completo: Mi semana, tableros, calendario, dependencias, cronómetro, plantillas, cartera de clientes, servicios y precios, informes, y Casa y familia.

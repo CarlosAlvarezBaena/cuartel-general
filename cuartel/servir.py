@@ -19,6 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 from . import pwa
+from .datos import sello
 
 PUERTO = 8771
 CABECERAS = {
@@ -28,7 +29,7 @@ CABECERAS = {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "Content-Security-Policy": pwa.csp("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
-                                       "img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"),
+                                       "img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"),
 }
 TAILNET = ipaddress.ip_network("100.64.0.0/10")
 RUTAS = ("/", "/index.html", "/cuartel", "/cuartel/", "/cuartel/index.html")
@@ -86,6 +87,8 @@ def servir(ws, puerto=PUERTO, ip="127.0.0.1"):
             if not permitido(self.client_address[0]):
                 return self._error(403, "Solo desde tus dispositivos")
             ruta = self.path.split("?")[0]
+            if ruta in ("/sello", "/cuartel/sello"):  # la página pregunta cada pocos segundos si hay cambios
+                return self._json(200, {"sello": sello(ws)})
             r = pwa.recurso(ruta)
             if r:
                 return self._fichero(*r)

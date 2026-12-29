@@ -4,8 +4,8 @@ import os
 import tempfile
 import unittest
 
-from cuartel import api, demo
-from cuartel.datos import Datos
+from cuartel import api, demo, panel
+from cuartel.datos import Datos, sello
 
 
 class Basico(unittest.TestCase):
@@ -52,6 +52,23 @@ class Basico(unittest.TestCase):
         d.guardar()
         self.assertEqual(Datos(self.ws).proyectos, [])
         self.assertTrue(os.path.isdir(os.path.join(self.ws, "privado", "copias")))
+
+    def test_la_pagina_se_pone_al_dia(self):
+        pagina = os.path.join(self.ws, "panel", "index.html")
+        panel.al_dia(self.ws)
+        self.assertIn(sello(self.ws), open(pagina, encoding="utf-8").read())
+        antes = os.stat(pagina).st_mtime_ns
+        panel.al_dia(self.ws)
+        self.assertEqual(os.stat(pagina).st_mtime_ns, antes)  # sin cambios, no se rehace
+        viejo = sello(self.ws)
+        self.a("nueva", {"proyecto": "casa", "titulo": "Recién apuntada"}, por="ia")
+        self.assertNotEqual(sello(self.ws), viejo)
+        self.assertIn(sello(self.ws), open(pagina, encoding="utf-8").read())
+        d = Datos(self.ws)  # un cambio que no regenera la página
+        d.tarjetas[-1]["titulo"] = "Cambiada a mano"
+        d.guardar()
+        panel.al_dia(self.ws)
+        self.assertIn("Cambiada a mano", open(pagina, encoding="utf-8").read())
 
 
 if __name__ == "__main__":
