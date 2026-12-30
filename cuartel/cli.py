@@ -20,6 +20,7 @@
 import argparse
 import collections
 import getpass
+import json
 import os
 import shutil
 import sys
@@ -30,6 +31,23 @@ from . import __version__, api, panel
 from .datos import WS, Datos, bloqueo, slug
 
 PLANTILLAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plantillas")
+
+# Órdenes que Claude Code puede usar sin pedir permiso cada vez. Fuera, a propósito: borrar-demo, importar-asana,
+# servir e init, y `--por` (actuar en nombre de una persona): esas siguen preguntando.
+ORDENES_IA = ("estado", "semana", "proyectos", "ver", "encargos", "pendiente", "nueva", "mover", "terminar", "comentar", "preguntar")
+
+
+def _permisos(ws):
+    """Deja .claude/settings.json con los permisos del día a día. Si ya hay uno, no lo toca."""
+    destino = os.path.join(ws, ".claude", "settings.json")
+    if os.path.exists(destino):
+        return False
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    reglas = [f"{h}(cuartel {o}{fin})" for h in ("Bash", "PowerShell") for o in ORDENES_IA for fin in ("", " *")]
+    with open(destino, "w", encoding="utf-8") as fh:
+        json.dump({"permissions": {"allow": reglas}}, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    return True
 
 
 def _pregunta(texto, defecto):
@@ -74,6 +92,7 @@ def cmd_init(a):
     skill = os.path.join(ws, ".claude", "skills", "cuartel")
     os.makedirs(skill, exist_ok=True)
     shutil.copy(os.path.join(PLANTILLAS, "SKILL.md"), os.path.join(skill, "SKILL.md"))
+    _permisos(ws)
     with open(os.path.join(ws, ".gitignore"), "a", encoding="utf-8") as fh:
         fh.write("panel/\nprivado/\n.cuartel.lock\n")
     panel.generar(Datos(ws))

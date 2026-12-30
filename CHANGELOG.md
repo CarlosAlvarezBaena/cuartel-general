@@ -1,5 +1,9 @@
 # Novedades
 
+## 1.0.3
+
+- Claude Code ya puede consultar y apuntar tareas en tu Cuartel sin pedirte permiso cada vez. Lo delicado (borrar los datos de ejemplo, traer tu Asana o abrir el panel) lo sigue preguntando. Se aplica a los Cuarteles nuevos.
+
 ## 1.0.2
 
 - El panel tampoco se recarga si has marcado casillas o rellenado campos en la página y aún no has guardado.

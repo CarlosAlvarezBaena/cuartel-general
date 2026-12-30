@@ -1,10 +1,11 @@
 """Pruebas sin dependencias: python -m unittest discover pruebas"""
 
+import json
 import os
 import tempfile
 import unittest
 
-from cuartel import api, demo, panel
+from cuartel import api, cli, demo, panel
 from cuartel.datos import Datos, sello
 
 
@@ -34,6 +35,22 @@ class Basico(unittest.TestCase):
         with self.assertRaises(api.Error):
             self.a("mover", {"id": nueva["id"], "estado": "hecha"}, por="ia")
         self.a("mover", {"id": nueva["id"], "estado": "hecha"})
+
+    def test_permisos(self):
+        ws = tempfile.mkdtemp()
+        self.assertTrue(cli._permisos(ws))
+        ruta = os.path.join(ws, ".claude", "settings.json")
+        with open(ruta, encoding="utf-8") as fh:
+            reglas = json.load(fh)["permissions"]["allow"]
+        self.assertIn("PowerShell(cuartel nueva *)", reglas)
+        self.assertIn("Bash(cuartel semana)", reglas)
+        for no in ("borrar-demo", "importar-asana", "servir", "--por", "cuartel *"):
+            self.assertFalse([r for r in reglas if no in r], no)
+        with open(ruta, "w", encoding="utf-8") as fh:
+            fh.write("{}")
+        self.assertFalse(cli._permisos(ws))  # el que ya existe se respeta
+        with open(ruta, encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), "{}")
 
     def test_desconocido_y_deshacer(self):
         with self.assertRaises(api.Error):

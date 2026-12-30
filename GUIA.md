@@ -86,6 +86,8 @@ Todo lo que necesitas para tenerlo funcionando, aunque nunca hayas abierto una t
 
 1. Abre tu IA **en la carpeta mi-cuartel**. Con Claude Code: abre la terminal, `cd mi-cuartel` y `claude`. Con Codex: `cd mi-cuartel` y `codex`.
 
+   Si Claude te pregunta si confías en esta carpeta, dile que sí: así podrá apuntar tareas sin pedirte permiso cada vez.
+
 2. Escríbele:
 
    ```
